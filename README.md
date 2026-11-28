@@ -1,17 +1,48 @@
-# Malaysia Fuel Price (`homeassistant-myfuelprice`)
+![Malaysia Fuel Price](custom_components/myfuelprice/brand/logo@2x.png)
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Integration-41BDF5.svg)](https://github.com/hacs/integration)
+![GitHub all releases](https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=Download%20Count&suffix=%20installs&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.myfuelprice.total)
+[![Buy](https://img.shields.io/badge/Belanja-Coffee-yellow.svg)](https://zubirco.de/buymecoffee)
+[![GitHub Release](https://img.shields.io/github/release/zubir2k/homeassistant-myfuelprice.svg)](https://github.com/zubir2k/homeassistant-myfuelprice/releases/)
 
-Home Assistant custom integration for weekly Malaysian retail fuel prices (RON95, RON95 BUDI95, RON95 SKPS, RON97, and Diesel tiers) from [data.gov.my](https://data.gov.my/data-catalogue/fuelprice) / OpenDOSM.
+> [!Note]
+> Requires Home Assistant 2024.11 or newer. On Home Assistant 2026.11+ it installs from **Settings > Marketplace**.
 
 ## Features
-- **Keyless official data** from `api.data.gov.my/data-catalogue?id=fuelprice`
-- **Weekly price & delta tracking:** Each sensor exposes `effective_date`, `weekly_change` (MYR/L), and `direction` (`up`, `down`, `unchanged`)
-- **Configurable fuel tiers** via UI Config Flow & Options Flow
-- **Effective Date sensor** (`sensor.malaysia_fuel_price_effective_date`) to trigger Wednesday evening refuel/wait automations
+- Keyless official weekly Malaysian fuel prices from [data.gov.my](https://data.gov.my/data-catalogue/fuelprice) / OpenDOSM (Ministry of Finance Malaysia)
+- Supports all 8 fuel tiers: `RON95 (Market)`, `RON95 (BUDI95)`, `RON95 (SKPS)`, `RON97`, `Diesel (Peninsular)`, `Diesel (East Malaysia)`, `Diesel (BUDI)`, and `Diesel (SKDS)`
+- Each sensor exposes `effective_date`, `weekly_change` (`MYR/L`), and `direction` (`up`, `down`, `unchanged`) attributes
+- Dedicated `Effective date` sensor (`sensor.malaysia_fuel_price_effective_date`) for Wednesday evening automations
+- Configurable fuel tiers via UI Config Flow and Options Flow
+
+## Installation
+#### With Marketplace/HACS
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=zubir2k&repository=homeassistant-myfuelprice&category=integration)
+
+> [!Tip]
+> If you are unable to use the button above, manually add `zubir2k/homeassistant-myfuelprice` as a custom repository (Integration) in HACS.
+
+#### Manual
+1. Copy the `myfuelprice` directory from `custom_components` in this repository and place it inside your Home Assistant's `custom_components` directory.
+2. Restart Home Assistant.
+3. Follow the instructions in the `Setup` section.
+
+> [!WARNING]
+> If installing manually, in order to be alerted about new releases, you will need to subscribe to releases from this repository.
+
+## Setup
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=myfuelprice)
+
+> [!Tip]
+> If you are unable to use the button above, follow the steps below:
+> 1. Navigate to the Home Assistant Integrations page (**Settings > Devices & services**).
+> 2. Click **+ ADD INTEGRATION** in the lower right-hand corner.
+> 3. Search for `Malaysia Fuel Price`.
+> 4. Select the fuel tiers you want to monitor and submit.
+> 5. You can change the enabled fuel tiers later via **Configure**.
 
 ## Example Automation
-Notify when RON97 or Diesel increases for the upcoming week:
+Notify when `RON97` or `Diesel` increases for the upcoming week:
 ```yaml
 alias: Fuel Price Increase Alert
 trigger:
