@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Malaysia Fuel Price",
+        "description": "Set up weekly Malaysian fuel prices from data.gov.my (Ministry of Finance). Choose which fuel tiers to monitor.",
+        "data": {
+          "fuel_types": "Fuel tiers"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach data.gov.my. Try again later."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fuel tiers",
+        "description": "Select which Malaysian fuel price tiers to expose as sensors.",
+        "data": {
+          "fuel_types": "Fuel tiers"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "ron95": {
+        "name": "RON95 (Market)"
+      },
+      "ron95_budi95": {
+        "name": "RON95 (BUDI95)"
+      },
+      "ron95_skps": {
+        "name": "RON95 (SKPS)"
+      },
+      "ron97": {
+        "name": "RON97"
+      },
+      "diesel": {
+        "name": "Diesel (Peninsular)"
+      },
+      "diesel_eastmsia": {
+        "name": "Diesel (East Malaysia)"
+      },
+      "diesel_budi": {
+        "name": "Diesel (BUDI)"
+      },
+      "diesel_skds": {
+        "name": "Diesel (SKDS)"
+      },
+      "effective_date": {
+        "name": "Effective date"
+      }
+    }
+  }
+}

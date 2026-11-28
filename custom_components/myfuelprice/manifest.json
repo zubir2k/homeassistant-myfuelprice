@@ -1,0 +1,22 @@
+{
+  "domain": "myfuelprice",
+  "name": "Malaysia Fuel Price",
+  "codeowners": [
+    "@zubir2k"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/zubir2k/homeassistant-myfuelprice",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/zubir2k/homeassistant-myfuelprice/issues",
+  "loggers": [
+    "custom_components.myfuelprice",
+    "fuelprice"
+  ],
+  "requirements": [
+    "python-fuelprice>=0.1.0"
+  ],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

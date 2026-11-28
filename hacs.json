@@ -1,0 +1,7 @@
+{
+  "name": "Malaysia Fuel Price",
+  "homeassistant": "2024.11.0",
+  "country": "MY",
+  "zip_release": true,
+  "filename": "myfuelprice.zip"
+}
