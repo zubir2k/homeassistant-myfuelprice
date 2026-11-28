@@ -122,6 +122,15 @@ async def test_config_and_options_flow(
     await hass.async_block_till_done()
 
     entry = hass.config_entries.async_entries(DOMAIN)[0]
+    assert entry.unique_id == DOMAIN
+
+    # Test duplicate entry abort via unique_id
+    dup_result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    assert dup_result["type"] is FlowResultType.ABORT
+    assert dup_result["reason"] == "already_configured"
+
     opt_result = await hass.config_entries.options.async_init(entry.entry_id)
     assert opt_result["type"] is FlowResultType.FORM
     opt_result = await hass.config_entries.options.async_configure(

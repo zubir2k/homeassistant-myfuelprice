@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.2
+
+- Standardize config flow with explicit `unique_id` handling and duplicate entry abort
+- Implement canonical Home Assistant `OptionsFlow` update listener pattern
+- Standardize GitHub Actions workflow naming (`hassfest.yml`)
+
 ## v1.0.1
 
 - Added MY Fuel Price brand icon and logo assets (`custom_components/myfuelprice/brand/`)

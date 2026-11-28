@@ -51,6 +51,9 @@ class MyFuelPriceConfigFlow(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Handle the initial step."""
+        await self.async_set_unique_id(DOMAIN)
+        self._abort_if_unique_id_configured()
+
         errors: dict[str, str] = {}
         if user_input is not None:
             selected = user_input.get(CONF_FUEL_TYPES) or DEFAULT_FUEL_TYPES
@@ -87,15 +90,10 @@ class MyFuelPriceOptionsFlow(OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Select which fuel tiers to expose as sensors."""
-        entry = self.config_entry
         if user_input is not None:
-            selected = user_input.get(CONF_FUEL_TYPES) or DEFAULT_FUEL_TYPES
-            options = {**entry.options, CONF_FUEL_TYPES: selected}
-            self.hass.config_entries.async_update_entry(entry, options=options)
-            self.hass.config_entries.async_schedule_reload(entry.entry_id)
-            return self.async_create_entry(data=options)
+            return self.async_create_entry(data=user_input)
 
-        current = entry.options.get(CONF_FUEL_TYPES) or DEFAULT_FUEL_TYPES
+        current = self.config_entry.options.get(CONF_FUEL_TYPES) or DEFAULT_FUEL_TYPES
         return self.async_show_form(
             step_id="init",
             data_schema=_fuel_types_schema(current),
