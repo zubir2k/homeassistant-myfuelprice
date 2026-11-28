@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1
+
+- Added MY Fuel Price brand icon and logo assets (`custom_components/myfuelprice/brand/`)
+- Standardized README with brand logo header, badges, and setup instructions
+
 ## v1.0.0
 
 - Initial release of Malaysia Fuel Price (`myfuelprice`)
