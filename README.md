@@ -1,5 +1,6 @@
 ![Malaysia Fuel Price](custom_components/myfuelprice/brand/logo@2x.png)
 
+[![GitHub Repo stars](https://img.shields.io/github/stars/zubir2k/homeassistant-myfuelprice?style=social)](https://github.com/zubir2k/homeassistant-myfuelprice/stargazers)
 [![hacs_badge](https://img.shields.io/badge/HACS-Integration-41BDF5.svg)](https://github.com/hacs/integration)
 ![GitHub all releases](https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=Download%20Count&suffix=%20installs&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.myfuelprice.total)
 [![Buy](https://img.shields.io/badge/Belanja-Coffee-yellow.svg)](https://zubirco.de/buymecoffee)
@@ -59,3 +60,23 @@ action:
         RON97 is RM {{ states('sensor.malaysia_fuel_price_ron97') }}/L
         ({{ state_attr('sensor.malaysia_fuel_price_ron97', 'weekly_change') }}).
 ```
+
+## 🗑️ Removal
+
+1. Go to **Settings > Devices & services > Malaysia Fuel Price**, click the three dots menu (⋮), and select **Delete**.
+2. Uninstall it from HACS / Marketplace (or delete `custom_components/myfuelprice` from your Home Assistant configuration directory).
+3. Restart Home Assistant.
+
+## 🎖️ Credits & Attribution
+
+- Retail fuel price data provided by the **[Ministry of Finance Malaysia](https://www.mof.gov.my/)** via **[data.gov.my](https://data.gov.my/data-catalogue/fuelprice)** / OpenDOSM.
+- Python client library powered by **[python-fuelprice](https://pypi.org/project/python-fuelprice/)**.
+
+## 📢 Join us
+
+- [Home Assistant Malaysia](https://www.facebook.com/groups/homeassistantmalaysia)
+
+## 📄 License
+
+Licensed under the [MIT License](LICENSE).
+
