@@ -3,5 +3,6 @@
   "homeassistant": "2024.11.0",
   "country": "MY",
   "zip_release": true,
-  "filename": "myfuelprice.zip"
+  "filename": "myfuelprice.zip",
+  "render_readme": true
 }
