@@ -14,7 +14,7 @@
     "custom_components.myfuelprice",
     "fuelprice"
   ],
-  "quality_scale": "bronze",
+  "quality_scale": "silver",
   "requirements": [
     "python-fuelprice>=0.1.0"
   ],
