@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Harga Bahan Api Malaysia",
+        "description": "Sediakan harga bahan api mingguan Malaysia daripada data.gov.my (Kementerian Kewangan). Pilih kategori bahan api untuk dipantau.",
+        "data": {
+          "fuel_types": "Kategori bahan api"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tidak dapat menghubungi data.gov.my. Sila cuba lagi nanti."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kategori bahan api",
+        "description": "Pilih kategori harga bahan api Malaysia untuk dipaparkan sebagai sensor.",
+        "data": {
+          "fuel_types": "Kategori bahan api"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "ron95": {
+        "name": "RON95 (Pasaran)"
+      },
+      "ron95_budi95": {
+        "name": "RON95 (BUDI95)"
+      },
+      "ron95_skps": {
+        "name": "RON95 (SKPS)"
+      },
+      "ron97": {
+        "name": "RON97"
+      },
+      "diesel": {
+        "name": "Diesel (Semenanjung)"
+      },
+      "diesel_eastmsia": {
+        "name": "Diesel (Sabah & Sarawak)"
+      },
+      "diesel_budi": {
+        "name": "Diesel (BUDI)"
+      },
+      "diesel_skds": {
+        "name": "Diesel (SKDS)"
+      },
+      "effective_date": {
+        "name": "Tarikh kuat kuasa"
+      }
+    }
+  }
+}

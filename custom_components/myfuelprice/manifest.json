@@ -1,6 +1,9 @@
 {
   "domain": "myfuelprice",
   "name": "Malaysia Fuel Price",
+  "categories": [
+    "local_services"
+  ],
   "codeowners": [
     "@zubir2k"
   ],
@@ -19,5 +22,5 @@
     "python-fuelprice>=0.1.0"
   ],
   "single_config_entry": true,
-  "version": "1.0.3"
+  "version": "1.0.4"
 }
