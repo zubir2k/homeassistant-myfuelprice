@@ -47,14 +47,14 @@
 Notify when `RON97` or `Diesel` increases for the upcoming week:
 ```yaml
 alias: Fuel Price Increase Alert
-trigger:
-  - platform: state
+triggers:
+  - trigger: state
     entity_id: sensor.malaysia_fuel_price_effective_date
-condition:
+conditions:
   - condition: template
     value_template: "{{ state_attr('sensor.malaysia_fuel_price_ron97', 'direction') == 'up' }}"
-action:
-  - service: notify.mobile_app
+actions:
+  - action: notify.mobile_app
     data:
       title: "RON97 Going Up"
       message: >
