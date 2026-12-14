@@ -163,4 +163,5 @@ async def test_diagnostics(
 
     assert diag["entry"]["entry_id"] == entry.entry_id
     assert diag["fuel_prices"] is not None
-    assert diag["fuel_prices"]["date"] == "2026-11-26"
+    assert diag["fuel_prices"]["effective_date"] == "2026-11-26"
+    assert diag["fuel_prices"]["levels"]["ron95"] == 3.47
